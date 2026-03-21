@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>SK Product — Gym Registration</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0a0a;--card:#181818;--border:#2a2a2a;--accent:#e8ff00;--accent2:#ff3c3c;--text:#f0f0f0;--muted:#666;--radius:14px;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh;padding-bottom:40px;}
+.hero{text-align:center;padding:32px 24px 20px;background:linear-gradient(135deg,#0a0a0a,#111100);border-bottom:1px solid var(--border);}
+.hero-sk{font-family:'Bebas Neue',sans-serif;font-size:52px;letter-spacing:6px;line-height:1;}
+.sk{color:#e8ff00;text-shadow:0 0 30px rgba(232,255,0,0.5);}
+.prod{color:#fff;margin-left:10px;}
+.dev-credit{text-align:center;padding:8px 0 10px;background:linear-gradient(135deg,#0a0a0a,#111100);border-bottom:1px solid var(--border);}
+.dev-by{font-size:12px;color:#888;}
+.dev-by b{color:#e8ff00;}
+.dev-contact{font-size:11px;color:#7c5ccc;margin-top:3px;}
+.progress-wrap{padding:20px 24px 0;}
+.progress-label{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-bottom:8px;letter-spacing:1px;text-transform:uppercase;}
+.progress-bar{height:3px;background:var(--border);border-radius:10px;overflow:hidden;}
+.progress-fill{height:100%;background:var(--accent);border-radius:10px;transition:width 0.4s;width:0%;}
+.form-wrap{padding:24px;display:flex;flex-direction:column;gap:16px;}
+.section-title{font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:1.5px;color:var(--accent);margin-bottom:-4px;margin-top:8px;}
+.field{display:flex;flex-direction:column;gap:6px;}
+label{font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);}
+input[type=text],input[type=number],input[type=tel],input[type=date],textarea{background:var(--card);border:1.5px solid var(--border);color:var(--text);font-family:'DM Sans',sans-serif;font-size:15px;padding:14px 16px;border-radius:var(--radius);width:100%;transition:border-color 0.2s;-webkit-appearance:none;}
+input:focus,textarea:focus{outline:none;border-color:var(--accent);}
+textarea{resize:none;height:80px;}
+.packages{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.pkg-card{background:var(--card);border:2px solid var(--border);border-radius:var(--radius);padding:20px 12px;cursor:pointer;text-align:center;font-size:15px;font-weight:600;color:var(--text);transition:all 0.15s;user-select:none;-webkit-user-select:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent;}
+.pkg-card.selected{border-color:var(--accent);background:rgba(232,255,0,0.08);color:var(--accent);}
+.expiry-box{display:none;background:#13131f;border:1.5px solid #2a2a2a;border-radius:14px;padding:14px 16px;align-items:center;justify-content:space-between;}
+.expiry-box.show{display:flex;}
+.expiry-lbl{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#666;margin-bottom:4px;}
+.expiry-val{font-size:17px;font-weight:700;color:var(--accent);}
+.camera-wrap{display:flex;flex-direction:column;gap:10px;}
+.camera-box{background:#000;border:1.5px solid var(--border);border-radius:var(--radius);overflow:hidden;position:relative;display:none;}
+.camera-box.open{display:block;}
+.camera-preview{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;transform:scaleX(-1);}
+.face-guide{position:absolute;top:50%;left:50%;transform:translate(-50%,-60%);width:55%;aspect-ratio:1;border:2px dashed rgba(232,255,0,0.4);border-radius:50%;pointer-events:none;}
+.camera-hint{position:absolute;bottom:14px;left:0;right:0;text-align:center;font-size:12px;color:rgba(255,255,255,0.6);pointer-events:none;}
+#capturedPhoto{width:100%;aspect-ratio:3/4;object-fit:cover;display:none;border-radius:var(--radius);border:2px solid var(--accent);}
+.btn-row{display:flex;gap:10px;}
+.btn{flex:1;padding:15px;border-radius:var(--radius);border:none;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;touch-action:manipulation;-webkit-tap-highlight-color:transparent;}
+.btn-primary{background:var(--accent);color:#000;}
+.btn-secondary{background:var(--card);color:var(--text);border:1.5px solid var(--border);}
+.btn-danger{background:rgba(255,60,60,0.12);color:var(--accent2);border:1.5px solid rgba(255,60,60,0.3);}
+.btn-submit{width:100%;padding:18px;background:var(--accent);color:#000;border:none;border-radius:var(--radius);font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:2px;cursor:pointer;margin-top:8px;touch-action:manipulation;}
+.btn-submit:disabled{opacity:0.4;cursor:not-allowed;}
+.status-bar{background:var(--card);border:1.5px solid var(--border);border-radius:var(--radius);padding:14px 16px;display:none;align-items:center;gap:10px;}
+.status-bar.show{display:flex;}
+.status-bar.success{border-color:var(--accent);color:var(--accent);}
+.status-bar.error{border-color:var(--accent2);color:var(--accent2);}
+.spinner{width:18px;height:18px;border:2px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:spin 0.8s linear infinite;flex-shrink:0;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.success-screen{display:none;flex-direction:column;align-items:center;justify-content:center;padding:60px 24px;text-align:center;gap:16px;}
+.success-screen.show{display:flex;}
+.check-circle{width:80px;height:80px;background:var(--accent);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:36px;animation:pop 0.4s ease;}
+@keyframes pop{0%{transform:scale(0)}70%{transform:scale(1.1)}100%{transform:scale(1)}}
+.success-screen h2{font-family:'Bebas Neue',sans-serif;font-size:36px;}
+.success-screen p{color:var(--muted);font-size:14px;}
+.divider{border:none;border-top:1px solid var(--border);margin:4px 0;}
+.req{color:var(--accent2);}
+.err-msg{font-size:11px;color:var(--accent2);display:none;margin-top:2px;}
+.err-msg.show{display:block;}
+</style>
+</head>
+<body>
+
+<div id="mainForm">
+  <div class="hero">
+    <div class="hero-sk"><span class="sk">SK</span><span class="prod">PRODUCT</span></div>
+  </div>
+  <div class="dev-credit">
+    <div class="dev-by">Developed by <b>Kailesh</b></div>
+    <div class="dev-contact">kaileshkrishna1304@gmail.com</div>
+  </div>
+  <div class="progress-wrap">
+    <div class="progress-label"><span>Registration Progress</span><span id="progressPct">0%</span></div>
+    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+  </div>
+  <div class="form-wrap">
+    <div class="section-title">01 — Personal Info</div>
+    <div class="field">
+      <label>Full Name <span class="req">*</span></label>
+      <input type="text" id="name" placeholder="Enter your full name" autocomplete="off">
+      <div class="err-msg" id="err-name">Please enter your name</div>
+    </div>
+    <div class="field">
+      <label>Age <span class="req">*</span></label>
+      <input type="number" id="age" placeholder="e.g. 25" min="10" max="99">
+      <div class="err-msg" id="err-age">Please enter a valid age (10-99)</div>
+    </div>
+    <div class="field">
+      <label>Phone Number <span class="req">*</span></label>
+      <input type="tel" id="phone" placeholder="+91 98765 43210" maxlength="15">
+      <div class="err-msg" id="err-phone">Please enter a valid phone number</div>
+    </div>
+    <div class="field">
+      <label>Address <span class="req">*</span></label>
+      <textarea id="address" placeholder="Street, City, State, PIN"></textarea>
+      <div class="err-msg" id="err-address">Please enter your address</div>
+    </div>
+    <hr class="divider">
+    <div class="section-title">02 — Gym & Package</div>
+    <div class="field">
+      <label>Gym Name <span class="req">*</span></label>
+      <input type="text" id="gym" placeholder="Enter your gym name" autocomplete="off">
+      <div class="err-msg" id="err-gym">Please enter the gym name</div>
+    </div>
+    <div class="field">
+      <label>Membership Package <span class="req">*</span></label>
+      <div class="packages">
+        <div class="pkg-card" onclick="selectPkg(this,'Monthly')">Monthly</div>
+        <div class="pkg-card" onclick="selectPkg(this,'Quarterly')">Quarterly</div>
+        <div class="pkg-card" onclick="selectPkg(this,'Half-Yearly')">Half-Yearly</div>
+        <div class="pkg-card" onclick="selectPkg(this,'Annual')">Annual</div>
+      </div>
+      <input type="hidden" id="package">
+      <div class="err-msg" id="err-package">Please select a package</div>
+    </div>
+    <div class="field">
+      <label>Starting Date <span class="req">*</span></label>
+      <input type="date" id="startDate" onchange="calcExpiry()">
+      <div class="err-msg" id="err-startDate">Please select a starting date</div>
+    </div>
+    <div class="expiry-box" id="expiryBox">
+      <div>
+        <div class="expiry-lbl">Package Expires On</div>
+        <div class="expiry-val" id="expiryDate"></div>
+      </div>
+      <div style="font-size:28px">📅</div>
+    </div>
+    <hr class="divider">
+    <div class="section-title">03 — Selfie Photo</div>
+    <div class="field">
+      <label>Capture Photo</label>
+      <div class="camera-wrap">
+        <div class="camera-box" id="cameraBox">
+          <video id="videoEl" class="camera-preview" autoplay playsinline muted></video>
+          <div class="face-guide"></div>
+          <div class="camera-hint">Position your face in the circle</div>
+        </div>
+        <img id="capturedPhoto" alt="Selfie">
+        <canvas id="snapCanvas" style="display:none"></canvas>
+        <div class="btn-row" id="camControls">
+          <button class="btn btn-secondary" onclick="openCamera()">📷 Open Camera</button>
+          <button class="btn btn-primary" id="snapBtn" style="display:none" onclick="snapPhoto()">⚡ Capture</button>
+        </div>
+        <div class="btn-row" id="retakeRow" style="display:none">
+          <button class="btn btn-danger" onclick="retakePhoto()">↩ Retake</button>
+          <div class="btn btn-primary" style="pointer-events:none;opacity:0.7">✓ Saved</div>
+        </div>
+      </div>
+    </div>
+    <hr class="divider">
+    <div class="status-bar" id="statusBar">
+      <div class="spinner"></div>
+      <span id="statusMsg">Submitting...</span>
+    </div>
+    <button class="btn-submit" id="submitBtn" onclick="submitForm()">REGISTER NOW</button>
+    <p style="text-align:center;font-size:11px;color:var(--muted);margin-top:6px">Your data is securely stored.</p>
+  </div>
+</div>
+
+<div class="success-screen" id="successScreen">
+  <div class="check-circle">✓</div>
+  <h2>YOU'RE IN!</h2>
+  <p>Registration complete.<br>Welcome to the gym family!</p>
+  <button class="btn btn-primary" style="margin-top:20px;padding:16px 32px" onclick="resetForm()">Register Another</button>
+</div>
+
+<script>
+var SHEET_URL = "https://script.google.com/macros/s/AKfycbxmwhQhICLTAUwLj7MeQZNZM9z79_rIl36cPb6Z7IKtkEy8Zmzw3xeiRHW9PqShGi-3cA/exec";
+var stream = null;
+var photoDataUrl = null;
+var selectedPackage = null;
+
+function selectPkg(el, pkg) {
+  var cards = document.querySelectorAll('.pkg-card');
+  for (var i = 0; i < cards.length; i++) cards[i].classList.remove('selected');
+  el.classList.add('selected');
+  selectedPackage = pkg;
+  document.getElementById('package').value = pkg;
+  document.getElementById('err-package').classList.remove('show');
+  calcExpiry();
+  updateProgress();
+}
+
+function calcExpiry() {
+  var sv = document.getElementById('startDate').value;
+  var box = document.getElementById('expiryBox');
+  if (!sv || !selectedPackage) { box.classList.remove('show'); return; }
+  var pp = sv.split('-');
+  var d = new Date(parseInt(pp[0]), parseInt(pp[1])-1, parseInt(pp[2]));
+  if (selectedPackage === 'Monthly') d.setMonth(d.getMonth()+1);
+  else if (selectedPackage === 'Quarterly') d.setMonth(d.getMonth()+3);
+  else if (selectedPackage === 'Half-Yearly') d.setMonth(d.getMonth()+6);
+  else if (selectedPackage === 'Annual') d.setFullYear(d.getFullYear()+1);
+  // Format as dd/MM/yyyy for sheet storage
+  var dd = String(d.getDate()).padStart(2,'0');
+  var mm = String(d.getMonth()+1).padStart(2,'0');
+  var yyyy = d.getFullYear();
+  var displayStr = d.toLocaleDateString('en-IN',{day:'2-digit',month:'long',year:'numeric'});
+  document.getElementById('expiryDate').textContent = displayStr;
+  document.getElementById('expiryDate').setAttribute('data-value', dd+'/'+mm+'/'+yyyy);
+  box.classList.add('show');
+  updateProgress();
+}
+
+function updateProgress() {
+  var ids = ['name','age','phone','address','gym','package','startDate'];
+  var n = 0;
+  for (var i = 0; i < ids.length; i++) {
+    if (document.getElementById(ids[i]).value.trim() !== '') n++;
+  }
+  var pct = Math.round(n / ids.length * 100);
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressPct').textContent = pct + '%';
+}
+
+var inputs = document.querySelectorAll('input, textarea');
+for (var i = 0; i < inputs.length; i++) {
+  inputs[i].oninput = updateProgress;
+  inputs[i].onchange = updateProgress;
+}
+
+function openCamera() {
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    alert('Camera not supported. Use Chrome on Android or Safari on iPhone over HTTPS.');
+    return;
+  }
+  navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'user' } }, audio: false })
+    .then(function(s) {
+      stream = s;
+      var v = document.getElementById('videoEl');
+      v.srcObject = s;
+      v.play();
+      document.getElementById('cameraBox').classList.add('open');
+      document.getElementById('snapBtn').style.display = 'flex';
+      var camControls = document.getElementById('camControls');
+      camControls.children[0].style.display = 'none';
+    })
+    .catch(function(err) {
+      if (err.name === 'NotAllowedError') {
+        alert('Camera permission denied.\nAllow camera in browser settings and refresh.');
+      } else {
+        alert('Camera error: ' + err.message + '\nMake sure site is on HTTPS.');
+      }
+    });
+}
+
+function snapPhoto() {
+  var v = document.getElementById('videoEl');
+  var c = document.getElementById('snapCanvas');
+  c.width = v.videoWidth || 640;
+  c.height = v.videoHeight || 480;
+  var ctx = c.getContext('2d');
+  ctx.translate(c.width, 0);
+  ctx.scale(-1, 1);
+  ctx.drawImage(v, 0, 0);
+  photoDataUrl = c.toDataURL('image/jpeg', 0.8);
+  if (stream) stream.getTracks().forEach(function(t) { t.stop(); });
+  var img = document.getElementById('capturedPhoto');
+  img.src = photoDataUrl;
+  img.style.display = 'block';
+  document.getElementById('cameraBox').classList.remove('open');
+  document.getElementById('camControls').style.display = 'none';
+  document.getElementById('retakeRow').style.display = 'flex';
+}
+
+function retakePhoto() {
+  photoDataUrl = null;
+  document.getElementById('capturedPhoto').style.display = 'none';
+  document.getElementById('capturedPhoto').src = '';
+  document.getElementById('cameraBox').classList.remove('open');
+  document.getElementById('camControls').style.display = 'flex';
+  document.getElementById('camControls').children[0].style.display = 'flex';
+  document.getElementById('retakeRow').style.display = 'none';
+  document.getElementById('snapBtn').style.display = 'none';
+}
+
+function showE(id) { var e = document.getElementById(id); if (e) e.classList.add('show'); }
+function hideE(id) { var e = document.getElementById(id); if (e) e.classList.remove('show'); }
+
+function validate() {
+  var ok = true;
+  if (!document.getElementById('name').value.trim()) { showE('err-name'); ok = false; } else hideE('err-name');
+  var age = parseInt(document.getElementById('age').value);
+  if (!age || age < 10 || age > 99) { showE('err-age'); ok = false; } else hideE('err-age');
+  if (document.getElementById('phone').value.trim().length < 7) { showE('err-phone'); ok = false; } else hideE('err-phone');
+  if (!document.getElementById('address').value.trim()) { showE('err-address'); ok = false; } else hideE('err-address');
+  if (!document.getElementById('gym').value.trim()) { showE('err-gym'); ok = false; } else hideE('err-gym');
+  if (!document.getElementById('package').value) { showE('err-package'); ok = false; } else hideE('err-package');
+  if (!document.getElementById('startDate').value) { showE('err-startDate'); ok = false; } else hideE('err-startDate');
+  return ok;
+}
+
+function submitForm() {
+  if (!validate()) {
+    var fe = document.querySelector('.err-msg.show');
+    if (fe) fe.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    return;
+  }
+  var btn = document.getElementById('submitBtn');
+  btn.disabled = true;
+  var sb = document.getElementById('statusBar');
+  sb.className = 'status-bar show';
+  document.getElementById('statusMsg').textContent = 'Submitting...';
+
+  var rs = document.getElementById('startDate').value.split('-');
+  var formattedStart = rs[2] + '/' + rs[1] + '/' + rs[0];
+
+  // Calculate expiry date fresh from startDate + package
+  var expStr = '';
+  try {
+    var sd = new Date(parseInt(rs[0]), parseInt(rs[1])-1, parseInt(rs[2]));
+    var ed = new Date(sd);
+    if (selectedPackage === 'Monthly')     ed.setMonth(ed.getMonth()+1);
+    else if (selectedPackage === 'Quarterly')   ed.setMonth(ed.getMonth()+3);
+    else if (selectedPackage === 'Half-Yearly') ed.setMonth(ed.getMonth()+6);
+    else if (selectedPackage === 'Annual')      ed.setFullYear(ed.getFullYear()+1);
+    var edd = String(ed.getDate()).padStart(2,'0');
+    var emm = String(ed.getMonth()+1).padStart(2,'0');
+    expStr = edd + '/' + emm + '/' + ed.getFullYear();
+  } catch(e) { expStr = ''; }
+
+  var payload = {
+    name:       document.getElementById('name').value.trim(),
+    age:        document.getElementById('age').value,
+    phone:      document.getElementById('phone').value.trim(),
+    address:    document.getElementById('address').value.trim(),
+    package:    selectedPackage,
+    gym:        document.getElementById('gym').value.trim(),
+    photo:      photoDataUrl || 'no_image',
+    startDate:  formattedStart,
+    expiryDate: expStr
+  };
+
+  fetch(SHEET_URL, { method: 'POST', body: JSON.stringify(payload) })
+    .then(function(res) { return res.text(); })
+    .then(function(txt) {
+      if (txt.indexOf('success') !== -1) {
+        sb.className = 'status-bar show success';
+        document.getElementById('statusMsg').textContent = 'Registration saved!';
+        setTimeout(function() {
+          document.getElementById('mainForm').style.display = 'none';
+          document.getElementById('successScreen').classList.add('show');
+        }, 1200);
+      } else {
+        throw new Error(txt);
+      }
+    })
+    .catch(function(err) {
+      sb.className = 'status-bar show error';
+      document.getElementById('statusMsg').textContent = 'Failed. Please try again.';
+      btn.disabled = false;
+    });
+}
+
+function resetForm() {
+  document.getElementById('mainForm').style.display = 'block';
+  document.getElementById('successScreen').classList.remove('show');
+  var inputs = document.querySelectorAll('input[type=text],input[type=number],input[type=tel],input[type=date],textarea');
+  for (var i = 0; i < inputs.length; i++) inputs[i].value = '';
+  var cards = document.querySelectorAll('.pkg-card');
+  for (var i = 0; i < cards.length; i++) cards[i].classList.remove('selected');
+  document.getElementById('package').value = '';
+  document.getElementById('expiryBox').classList.remove('show');
+  document.getElementById('expiryDate').textContent = '';
+  document.getElementById('capturedPhoto').style.display = 'none';
+  document.getElementById('capturedPhoto').src = '';
+  document.getElementById('cameraBox').classList.remove('open');
+  document.getElementById('camControls').style.display = 'flex';
+  document.getElementById('camControls').children[0].style.display = 'flex';
+  document.getElementById('retakeRow').style.display = 'none';
+  document.getElementById('snapBtn').style.display = 'none';
+  document.getElementById('statusBar').className = 'status-bar';
+  document.getElementById('submitBtn').disabled = false;
+  selectedPackage = null;
+  photoDataUrl = null;
+  stream = null;
+  updateProgress();
+  window.scrollTo(0, 0);
+}
+</script>
+</body>
+</html>
